@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: phishgen_dataset
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - data:/data/db
+      - seed:/seed
+      - ./seed-database.sh:/usr/local/bin/seed-database.sh
+    command: /usr/local/bin/seed-database.sh
+    environment:
+      - MONGO_INITDB_DATABASE=admin
+
+volumes:
+  data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./data
+  seed:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./seed
